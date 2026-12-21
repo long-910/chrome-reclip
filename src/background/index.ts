@@ -1,4 +1,4 @@
-import { Lang, getDefaultLang, t } from '../i18n'
+import { Lang, getDefaultLang, t, ReclipSettings } from '../i18n'
 import { SaveResult, saveYouTubeVideo } from '../utils/videos'
 
 // 右クリックしたリンクが動画なら保存(通常の動画・Shorts・youtu.be)
@@ -15,7 +15,7 @@ const MENU_SAVE_PAGE = 'saveCurrentPage'
 
 async function currentLang(): Promise<Lang> {
   const result = await chrome.storage.local.get('reclipSettings')
-  return (result.reclipSettings?.lang as Lang) || getDefaultLang()
+  return ((result.reclipSettings as ReclipSettings | undefined)?.lang as Lang) || getDefaultLang()
 }
 
 async function createMenus(): Promise<void> {

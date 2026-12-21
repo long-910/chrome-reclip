@@ -38,9 +38,14 @@
 ## 開発・ビルド
 
 ```sh
-npm install
-npm run build
+npm ci
+npm run typecheck   # 型チェック
+npm test            # テスト(Vitest)
+npm run build       # build/ に拡張機能を出力
+npm run zip         # ストア提出用の reclip-release.zip を作成
 ```
+
+プルリクエストとmainへのpushでは、GitHub Actionsが型チェック・テスト・ビルドを実行します。
 
 ---
 

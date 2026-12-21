@@ -1,5 +1,5 @@
 import './index.css'
-import { Lang, getDefaultLang, t } from '../i18n'
+import { Lang, getDefaultLang, t, ReclipSettings } from '../i18n'
 import { requireUnlock } from '../ui/authGate'
 import { renderVideoList } from '../ui/videoList'
 import { saveYouTubeVideo } from '../utils/videos'
@@ -9,7 +9,7 @@ let currentLang: Lang = getDefaultLang()
 
 async function loadLang(): Promise<void> {
   const result = await chrome.storage.local.get('reclipSettings')
-  currentLang = (result.reclipSettings?.lang as Lang) || getDefaultLang()
+  currentLang = ((result.reclipSettings as ReclipSettings | undefined)?.lang as Lang) || getDefaultLang()
 }
 
 function renderTexts(): void {

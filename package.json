@@ -2,36 +2,36 @@
   "name": "reclip",
   "displayName": "ReClip",
   "version": "1.0.1",
-  "author": "**",
-  "description": "",
+  "author": "long-910",
+  "description": "Save YouTube videos to watch later from the right-click menu",
   "type": "module",
   "license": "MIT",
   "keywords": [
     "chrome-extension",
-    "vanilla",
-    "vite",
-    "create-chrome-ext"
+    "youtube",
+    "watch-later",
+    "vite"
   ],
   "engines": {
-    "node": ">=14.18.0"
+    "node": ">=20"
   },
   "scripts": {
     "dev": "vite",
-    "build": "tsc && vite build",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "fmt": "prettier --write '**/*.{ts,json,css,scss,md}'",
     "zip": "npm run build && node src/zip.cjs"
   },
   "devDependencies": {
-    "@crxjs/vite-plugin": "^2.0.0-beta.26",
-    "@types/chrome": "^0.0.246",
-    "gulp": "^5.0.0",
-    "gulp-zip": "^6.0.0",
-    "prettier": "^3.0.3",
-    "typescript": "^5.2.2",
-    "vite": "^6.3.4"
-  },
-  "dependencies": {
-    "archiver": "^7.0.1"
+    "@crxjs/vite-plugin": "^2.7.1",
+    "@types/chrome": "^0.3.10",
+    "archiver": "^7.0.1",
+    "jsdom": "^31.3.0",
+    "prettier": "^3.10.3",
+    "typescript": "^5.9.3",
+    "vite": "^6.4.6",
+    "vitest": "^5.1.2"
   }
 }

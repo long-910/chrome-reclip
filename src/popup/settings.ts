@@ -1,4 +1,4 @@
-import { LANGS, Lang, I18N, getDefaultLang, t } from '../i18n';
+import { LANGS, Lang, I18N, getDefaultLang, t, ReclipSettings } from '../i18n';
 import { getStorage, setStorage } from '../utils/storage';
 import { hashPassword } from '../utils/password';
 import { clearSession, startSession } from '../utils/auth';
@@ -24,8 +24,8 @@ const changePasswordBtn = document.getElementById('changePasswordBtn') as HTMLBu
 async function loadSettings() {
   try {
     const result = await chrome.storage.local.get('reclipSettings');
-    enableLog = !!(result.reclipSettings?.enableLog);
-    currentLang = (result.reclipSettings?.lang as Lang) || getDefaultLang();
+    enableLog = !!((result.reclipSettings as ReclipSettings | undefined)?.enableLog);
+    currentLang = ((result.reclipSettings as ReclipSettings | undefined)?.lang as Lang) || getDefaultLang();
     
     const toggle = document.getElementById('logToggle') as HTMLInputElement | null;
     if (toggle) toggle.checked = enableLog;
@@ -293,7 +293,7 @@ async function initialize() {
   try {
     // 設定ページもパスワード保護の対象にする(保護の解除やパスワード変更をロック中にできないように)
     const result = await chrome.storage.local.get('reclipSettings');
-    currentLang = (result.reclipSettings?.lang as Lang) || getDefaultLang();
+    currentLang = ((result.reclipSettings as ReclipSettings | undefined)?.lang as Lang) || getDefaultLang();
     await requireUnlock(currentLang);
     setupEventListeners();
     await loadSettings();
