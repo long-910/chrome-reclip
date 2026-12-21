@@ -16,6 +16,10 @@ Summary
 - GitHub Actions CI: type check, unit tests (Vitest, 34 tests) and build on pull requests and pushes to main
 - Updated dependencies (@crxjs/vite-plugin 2.7 stable, Vite 6.4, @types/chrome); removed unused gulp and gulp-zip
 - Filled in package.json description and author
+- Repository housekeeping: SECURITY.md, CONTRIBUTING.md, issue and pull request templates, CODEOWNERS and Dependabot
+- Release workflow: pushing a version tag builds reclip-release.zip and opens a draft GitHub release
+- The manifest version now comes from package.json, so the two can no longer drift apart
+- README: badges, Chrome Web Store link and how to load a local build; LICENSE now names the copyright holder
 
 ### Added
 

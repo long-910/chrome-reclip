@@ -10,6 +10,7 @@
 /build
 /package
 /dist
+reclip-release.zip
 
 # misc
 .DS_Store
