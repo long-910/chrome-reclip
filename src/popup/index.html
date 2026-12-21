@@ -105,6 +105,28 @@
       margin-left: 8px;
       font-size: 0.9em;
     }
+    .save-current-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .save-current-btn {
+      background: #1a73e8;
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .save-current-btn:disabled {
+      background: #9aa0a6;
+      cursor: default;
+    }
+    .save-status {
+      font-size: 12px;
+      color: #555;
+    }
   </style>
 </head>
 <body>
@@ -112,6 +134,10 @@
     <div class="popup-container">
       <a id="settingsLink" class="settings-link">⚙️<span id="settingsText">設定</span></a>
       <h1 id="titleLabel">保存した動画</h1>
+      <div class="save-current-row">
+        <button id="saveCurrent" class="save-current-btn" type="button">このページの動画を保存</button>
+        <span id="saveStatus" class="save-status" role="status"></span>
+      </div>
       <button id="deleteAll">すべて削除</button>
       <button id="openList">一覧ページを開く</button>
       <div id="videoList" class="video-list"></div>

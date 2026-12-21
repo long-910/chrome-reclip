@@ -11,6 +11,18 @@ Summary
 
 ## Unreleased
 
+### Added
+
+- Save YouTube Shorts and youtu.be links from the right-click menu
+- Right-click on a video page (not only on a link) to save that video
+- Keyboard shortcut Alt+Shift+S and a "Save video on this page" button in the popup
+- Duplicate check: saving the same video again shows "already saved" instead of adding a second entry
+
+### Changed
+
+- Titles are fetched with YouTube oEmbed, falling back to the page's og:title and then the tab title
+- Right-click menu and save notifications follow the language setting
+
 ### Fixed
 
 - The saved-videos list page and the settings page now ask for the password when password protection is on (previously only the popup did)

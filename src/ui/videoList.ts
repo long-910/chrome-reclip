@@ -2,6 +2,7 @@ import { Lang, t } from '../i18n'
 
 export interface SavedVideo {
   id: string
+  videoId?: string
   title: string
   url: string
   domain: string
@@ -46,7 +47,7 @@ function renderEmpty(container: HTMLElement, lang: Lang): void {
   help.textContent = t('howTo', lang)
 
   const steps = document.createElement('ol')
-  for (const key of ['howToStep1', 'howToStep2']) {
+  for (const key of ['howToStep1', 'howToStep2', 'howToStep3']) {
     const li = document.createElement('li')
     li.textContent = t(key, lang)
     steps.appendChild(li)

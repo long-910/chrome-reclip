@@ -30,6 +30,12 @@ export default defineManifest(async (env) => ({
     'contextMenus',
     'notifications',
   ],
+  commands: {
+    'save-current-video': {
+      suggested_key: { default: 'Alt+Shift+S' },
+      description: 'Save the current YouTube video to ReClip',
+    },
+  },
   host_permissions: [
     'https://www.youtube.com/*'
   ],
