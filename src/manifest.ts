@@ -25,12 +25,6 @@ export default defineManifest(async (env) => ({
     service_worker: 'src/background/index.ts',
     type: 'module',
   },
-  content_scripts: [
-    {
-      matches: ['https://www.youtube.com/*'],
-      js: ['src/content/index.ts'],
-    },
-  ],
   permissions: [
     'storage',
     'contextMenus',
@@ -38,11 +32,5 @@ export default defineManifest(async (env) => ({
   ],
   host_permissions: [
     'https://www.youtube.com/*'
-  ],
-  web_accessible_resources: [
-    {
-      resources: ['img/*', 'pages/*'],
-      matches: ['https://www.youtube.com/*'],
-    },
   ],
 }))

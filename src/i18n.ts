@@ -35,6 +35,7 @@ export const I18N: Record<Lang, Record<string, string>> = {
     passwordCancel: 'キャンセル',
     invalidSessionDuration: 'セッション有効時間は1分から24時間の間で設定してください',
     settingsSaved: '設定を保存しました',
+    allVideosDeleted: 'すべての動画を削除しました',
   },
   en: {
     savedVideos: 'Saved Videos',
@@ -70,6 +71,7 @@ export const I18N: Record<Lang, Record<string, string>> = {
     passwordCancel: 'Cancel',
     invalidSessionDuration: 'Session duration must be between 1 minute and 24 hours',
     settingsSaved: 'Settings saved',
+    allVideosDeleted: 'All videos deleted',
   },
   zh: {
     savedVideos: '已保存的视频',
@@ -105,6 +107,7 @@ export const I18N: Record<Lang, Record<string, string>> = {
     passwordCancel: '取消',
     invalidSessionDuration: '会话时长必须在1分钟到24小时之间',
     settingsSaved: '设置已保存',
+    allVideosDeleted: '已删除所有视频',
   },
 };
 export function getDefaultLang(): Lang {

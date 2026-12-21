@@ -19,7 +19,6 @@ export default defineConfig(({ mode }) => {
           privacy_ja: 'src/pages/privacy_ja.html',
           privacy_en: 'src/pages/privacy_en.html',
           privacy_zh: 'src/pages/privacy_zh.html',
-          content: 'src/content/index.ts',
           background: 'src/background/index.ts'
         },
         output: {
