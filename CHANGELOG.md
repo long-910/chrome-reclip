@@ -9,6 +9,21 @@ Summary
   5. version timestamp follow the yyyy.MM.dd format
 ```
 
+## Unreleased
+
+### Fixed
+
+- The saved-videos list page and the settings page now ask for the password when password protection is on (previously only the popup did)
+- Thumbnail fallback image now works (inline `onerror` was blocked by the MV3 content security policy)
+- "All videos deleted" message showed its key instead of the text
+
+### Security
+
+- Saved titles and URLs are rendered with `textContent` instead of `innerHTML`; only http(s) URLs are opened
+- The unlock session is kept in `chrome.storage.session` (cleared when the browser closes) instead of `chrome.storage.local`
+- Removed the unused YouTube content script and `web_accessible_resources`
+- Removed template leftovers (unused HTML pages, message handler, type file)
+
 ## 1.0.1 [2025.05.19]
 
 ### Added

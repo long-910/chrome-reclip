@@ -1,6 +1,8 @@
 import { LANGS, Lang, I18N, getDefaultLang, t } from '../i18n';
 import { getStorage, setStorage } from '../utils/storage';
 import { hashPassword } from '../utils/password';
+import { clearSession, startSession } from '../utils/auth';
+import { requireUnlock } from '../ui/authGate';
 
 let currentLang: Lang = 'ja';
 let enableLog = false;
@@ -165,6 +167,8 @@ async function savePasswordSettings() {
   };
 
   await setStorage('settings', settings);
+  // 設定した本人はそのまま使えるよう、新しいパスワードでセッションを始める
+  await startSession();
   updatePasswordStatus(settings);
 
   newPasswordInput.value = '';
@@ -229,6 +233,7 @@ function setupEventListeners() {
           sessionDuration: sessionDurationInput ? parseInt(sessionDurationInput.value) * 60 * 1000 : 60 * 60 * 1000
         };
         await setStorage('settings', settings);
+        await clearSession();
         updatePasswordStatus(settings);
       }
     });
@@ -286,6 +291,10 @@ async function initializePasswordSettings() {
 // 初期化処理
 async function initialize() {
   try {
+    // 設定ページもパスワード保護の対象にする(保護の解除やパスワード変更をロック中にできないように)
+    const result = await chrome.storage.local.get('reclipSettings');
+    currentLang = (result.reclipSettings?.lang as Lang) || getDefaultLang();
+    await requireUnlock(currentLang);
     setupEventListeners();
     await loadSettings();
     await initializePasswordSettings();
