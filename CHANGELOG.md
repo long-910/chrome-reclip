@@ -11,6 +11,12 @@ Summary
 
 ## Unreleased
 
+### Development
+
+- GitHub Actions CI: type check, unit tests (Vitest, 34 tests) and build on pull requests and pushes to main
+- Updated dependencies (@crxjs/vite-plugin 2.7 stable, Vite 6.4, @types/chrome); removed unused gulp and gulp-zip
+- Filled in package.json description and author
+
 ### Added
 
 - Save YouTube Shorts and youtu.be links from the right-click menu

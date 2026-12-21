@@ -38,9 +38,14 @@ You can also toggle console log output in the popup settings.
 ## Development & Build
 
 ```sh
-npm install
-npm run build
+npm ci
+npm run typecheck   # type check
+npm test            # unit tests (Vitest)
+npm run build       # output the extension to build/
+npm run zip         # create reclip-release.zip for the Chrome Web Store
 ```
+
+GitHub Actions runs the type check, tests and build on every pull request and push to main.
 
 ---
 

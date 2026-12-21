@@ -38,9 +38,14 @@
 ## 开发与构建
 
 ```sh
-npm install
-npm run build
+npm ci
+npm run typecheck   # 类型检查
+npm test            # 测试(Vitest)
+npm run build       # 输出到 build/
+npm run zip         # 生成用于商店提交的 reclip-release.zip
 ```
+
+每次提交拉取请求或推送到 main 时，GitHub Actions 会运行类型检查、测试和构建。
 
 ---
 

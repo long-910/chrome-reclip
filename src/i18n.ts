@@ -147,3 +147,9 @@ export function getDefaultLang(): Lang {
 export function t(key: string, lang: Lang = getDefaultLang(), fallback: string = ''): string {
   return I18N[lang][key] || fallback || key;
 } 
+
+export interface ReclipSettings {
+  lang?: Lang
+  enableLog?: boolean
+}
+
