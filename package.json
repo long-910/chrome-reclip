@@ -34,7 +34,7 @@
     "zip": "npm run build && node src/zip.cjs"
   },
   "devDependencies": {
-    "@crxjs/vite-plugin": "^2.7.1",
+    "@crxjs/vite-plugin": "^3.0.0",
     "@types/chrome": "^0.3.10",
     "archiver": "^7.0.1",
     "jsdom": "^31.3.0",
