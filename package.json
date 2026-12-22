@@ -2,10 +2,19 @@
   "name": "reclip",
   "displayName": "ReClip",
   "version": "1.0.1",
+  "private": true,
   "author": "long-910",
   "description": "Save YouTube videos to watch later from the right-click menu",
   "type": "module",
   "license": "MIT",
+  "homepage": "https://github.com/long-910/chrome-reclip#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/long-910/chrome-reclip.git"
+  },
+  "bugs": {
+    "url": "https://github.com/long-910/chrome-reclip/issues"
+  },
   "keywords": [
     "chrome-extension",
     "youtube",
